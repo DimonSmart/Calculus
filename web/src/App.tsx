@@ -109,7 +109,7 @@ export default function App() {
   return (
     <main className={darkPaper ? 'app-shell evening' : 'app-shell'}>
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Calculus">
+        <a className="brand" href="#" aria-label="Calculus home">
           <span className="brand-mark"><Calculator size={27} strokeWidth={2} /></span>
           <span className="brand-name">Calculus</span>
         </a>
@@ -126,13 +126,13 @@ export default function App() {
 
       <section className="workspace">
         <div className="paper-title-tab">
-          <span className="tab-icon"><Calculator size={32} /></span>
+          <span className="tab-icon"><Calculator size={31} /></span>
           <span className="tab-name">Calculus</span>
           <span className="tab-underline" />
         </div>
 
         <div className="desk-layout">
-          <section className="notebook" aria-label="Calculation sheet">
+          <section className="notebook" aria-label="Calculation notebook">
             <div className="spiral" aria-hidden="true">
               {Array.from({ length: 10 }, (_, index) => <span key={index} />)}
             </div>
@@ -200,7 +200,7 @@ export default function App() {
                     <div className="total-symbol">{index === 0 ? <Plug size={26} /> : index === 1 ? <Home size={26} /> : <Lightbulb size={26} />}</div>
                     <div className="total-info">
                       <span className="total-unit">{total.unit}</span>
-                      <span className="total-breakdown">{rows.filter(row => row.unit.trim().toLocaleLowerCase() === total.unit.toLocaleLowerCase() && calculate(row.expression).value !== null).length} entries</span>
+                      <span className="total-breakdown">From {rows.filter(row => row.unit.trim().toLocaleLowerCase() === total.unit.toLocaleLowerCase() && calculate(row.expression).value !== null).length} entries</span>
                     </div>
                     <strong>{formatNumber(total.value)}</strong>
                   </div>
