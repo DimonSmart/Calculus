@@ -76,8 +76,24 @@ button { cursor: pointer; }
   box-shadow: inset 0 0 0 1px rgba(154,111,68,.16), inset 0 0 35px rgba(183,139,87,.09), 0 5px 0 rgba(110,69,34,.22);
 }
 .notebook-paper::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 12% 10%, rgba(255,255,255,.6), transparent 55%), linear-gradient(90deg, rgba(167,125,78,.07), transparent 5%, transparent 95%, rgba(167,125,78,.07)); }
-.spiral { position: absolute; left: 0; top: 47px; bottom: 42px; width: 38px; display: flex; flex-direction: column; justify-content: space-around; z-index: 1; }
-.spiral span { display: block; width: 39px; height: 20px; margin-left: -3px; border: 5px solid #6d6557; border-right-color: #a9a092; border-radius: 50%; transform: rotate(-5deg); box-shadow: 1px 2px 2px rgba(39,28,18,.25); }
+.spiral {
+  position: absolute; left: 1px; top: 43px; bottom: 38px; width: 43px;
+  display: flex; flex-direction: column; justify-content: space-around; z-index: 2;
+  pointer-events: none;
+}
+.spiral span {
+  position: relative; display: block; flex: 0 0 23px; width: 43px; margin-left: -5px;
+  border: 0; border-radius: 50%; transform: rotate(-7deg);
+  background: linear-gradient(180deg, #5d594f 0%, #d8d1c3 17%, #8a8377 34%, #f0e9dc 51%, #777064 72%, #c8c0b2 88%, #514d45 100%);
+  box-shadow: 1px 2px 2px rgba(39,28,18,.32), inset 0 1px 1px rgba(255,255,255,.75);
+  -webkit-mask: radial-gradient(ellipse 42% 28% at 50% 50%, transparent 98%, #000 106%);
+  mask: radial-gradient(ellipse 42% 28% at 50% 50%, transparent 98%, #000 106%);
+}
+.spiral span::before {
+  content: ''; position: absolute; left: 23px; top: 5px; width: 8px; height: 8px;
+  border-radius: 50%; background: #594d3e;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.7);
+}
 .notebook-header { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: start; padding: 1px 7px 25px 2px; border-bottom: 1px solid rgba(166,129,91,.25); }
 .notebook-title { display: flex; align-items: center; gap: 12px; color: #4c392a; font: 400 clamp(24px, 2.4vw, 34px) 'Patrick Hand', cursive; }
 .notebook-title svg { color: #9a8064; flex: none; }
@@ -186,8 +202,9 @@ button { cursor: pointer; }
   .desk-layout { grid-template-columns: 1fr; gap: 20px; padding-top: 0; }
   .notebook { padding: 12px 5px 12px 25px; }
   .notebook-paper { min-height: 670px; padding: 23px 15px 150px 24px; border-radius: 9px 18px 17px 12px; }
-  .spiral { left: -1px; top: 30px; bottom: 30px; width: 27px; }
-  .spiral span { width: 28px; height: 17px; border-width: 4px; }
+  .spiral { left: -1px; top: 30px; bottom: 30px; width: 31px; }
+  .spiral span { flex-basis: 19px; width: 33px; margin-left: -4px; }
+  .spiral span::before { left: 18px; top: 4px; width: 7px; height: 7px; }
   .notebook-header { padding-bottom: 18px; }
   .notebook-title { font-size: 25px; gap: 6px; }
   .notebook-title svg { width: 15px; }
