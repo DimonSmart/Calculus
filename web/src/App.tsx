@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Plus, Trash2, Calculator, ArrowDownToLine, RotateCcw, Sparkles, Command } from 'lucide-react';
+import {
+  Plus, Trash2, Calculator, ArrowDownToLine, RotateCcw, MoreVertical,
+  Check, Cloud, Sun, Home, Lightbulb, Coffee, Sigma, Plug, Pencil,
+} from 'lucide-react';
 import { aggregate, calculate, formatNumber, type SheetRow } from './calculator';
 
 const STORAGE_KEY = 'calculus.sheet.v1';
@@ -29,6 +32,35 @@ function loadRows(): SheetRow[] {
     // Recover with a fresh sheet if stored data is malformed.
   }
   return starterRows;
+}
+
+function NotebookDoodles() {
+  return (
+    <div className="notebook-doodles" aria-hidden="true">
+      <svg className="doodle-house" viewBox="0 0 310 120" fill="none">
+        <path d="M22 78 100 15l78 63M47 61v49h108V61M83 110V79h34v31M62 75h14v14H62zM135 75h14v14h-14z" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M12 111h190M206 111h28M237 111h42" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M18 106c-7-17 1-30 13-34 2-17 25-19 31-3 15 3 19 24 7 37M188 108c-9-14-2-29 9-33 2-16 22-18 29-3 14 5 15 22 5 36" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+      </svg>
+      <svg className="doodle-bulb" viewBox="0 0 80 100" fill="none">
+        <path d="M40 9c-17 0-29 13-29 29 0 12 7 19 15 28 3 3 4 7 4 11h20c0-4 1-8 4-11 8-9 15-16 15-28C69 22 57 9 40 9Z" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M31 78h18M32 86h16M35 93h10M40 0v-5M8 16 1 10M72 16l7-6M5 48h-8M75 48h8" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+        <path d="m31 38 7 9 11-16-5 25" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    </div>
+  );
+}
+
+function CoffeeDoodle() {
+  return (
+    <svg className="coffee-doodle" viewBox="0 0 150 130" fill="none" aria-hidden="true">
+      <path d="M47 44c-9-12 9-15 0-27M72 40c-9-12 9-15 0-27M96 44c-9-12 9-15 0-27" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+      <path d="M24 55h89l-8 53c-2 10-10 15-21 15H55c-11 0-19-5-21-15l-10-53Z" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/>
+      <path d="M113 67h12c13 0 16 23 3 31l-17 8" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+      <path d="M54 82c7-8 15-8 22 0 7-8 15-8 22 0M59 91h34" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+      <path d="M10 118h127" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    </svg>
+  );
 }
 
 export default function App() {
@@ -76,102 +108,110 @@ export default function App() {
     <main className="app-shell">
       <header className="topbar">
         <a className="brand" href="#" aria-label="Calculus home">
-          <span className="brand-mark"><Calculator size={19} strokeWidth={2.2} /></span>
-          <span>calculus<span className="brand-period">.</span></span>
+          <span className="brand-mark"><Calculator size={27} strokeWidth={2} /></span>
+          <span className="brand-name">Calculus</span>
         </a>
         <div className="topbar-right">
-          <span className="save-state"><span className={saved ? 'save-dot' : 'save-dot pending'} />{saved ? 'Saved locally' : 'Saving…'}</span>
-          <button className="icon-button subtle" onClick={exportSheet} title="Export sheet" aria-label="Export sheet"><ArrowDownToLine size={17} /></button>
-          <button className="icon-button subtle" onClick={resetSheet} title="Clear sheet" aria-label="Clear sheet"><RotateCcw size={17} /></button>
+          <span className="save-state">
+            {saved ? <Cloud size={18} /> : <span className="save-dot pending" />}
+            {saved ? 'Saved automatically' : 'Saving…'}
+          </span>
+          <button className="icon-button" onClick={exportSheet} title="Export sheet" aria-label="Export sheet"><ArrowDownToLine size={19} /></button>
+          <button className="icon-button" onClick={resetSheet} title="Clear sheet" aria-label="Clear sheet"><RotateCcw size={18} /></button>
         </div>
       </header>
 
       <section className="workspace">
-        <div className="intro">
-          <div className="eyebrow"><span className="eyebrow-line" /> YOUR THINKING, COUNTED</div>
-          <h1>Make room for<br /><span>the whole picture.</span></h1>
-          <p className="intro-copy">A little context. A few numbers. Everything adds up.<br className="desktop-break" /> Write calculations the way you naturally think.</p>
+        <div className="paper-title-tab">
+          <span className="tab-icon"><Calculator size={31} /></span>
+          <span className="tab-name">Calculus</span>
+          <span className="tab-underline" />
         </div>
 
-        <section className="sheet-card" aria-label="Calculation sheet">
-          <div className="sheet-heading">
-            <div>
-              <div className="sheet-title">Untitled calculation</div>
-              <div className="sheet-subtitle">{rows.filter(row => row.expression.trim()).length} entries <span>·</span> Live results</div>
+        <div className="desk-layout">
+          <section className="notebook" aria-label="Calculation notebook">
+            <div className="spiral" aria-hidden="true">
+              {Array.from({ length: 10 }, (_, index) => <span key={index} />)}
             </div>
-            <div className="live-pill"><span /> LIVE</div>
-          </div>
-
-          <div className="column-labels">
-            <span>EXPRESSION</span><span>RESULT</span><span>UNIT</span><span />
-          </div>
-
-          <div className="rows">
-            {rows.map((row, index) => {
-              const result = calculate(row.expression);
-              return (
-                <div className="calc-row" key={row.id}>
-                  <div className="row-index">{String(index + 1).padStart(2, '0')}</div>
-                  <div className="expression-cell">
-                    <input
-                      aria-label={`Expression ${index + 1}`}
-                      value={row.expression}
-                      onChange={event => updateRow(row.id, { expression: event.target.value })}
-                      placeholder="e.g. 2 by the window + 4 in the hall"
-                      spellCheck={false}
-                    />
-                    {result.error && !result.incomplete && <span className="error-hint">{result.error}</span>}
-                    {result.incomplete && result.error && <span className="error-hint muted-error">{result.error}</span>}
-                  </div>
-                  <div className={`result-cell ${result.error ? 'invalid' : ''}`}>
-                    {result.value !== null ? formatNumber(result.value) : <span className="result-placeholder">—</span>}
-                  </div>
-                  <div className="unit-cell">
-                    <input
-                      aria-label={`Unit ${index + 1}`}
-                      value={row.unit}
-                      onChange={event => updateRow(row.id, { unit: event.target.value })}
-                      placeholder="unit"
-                    />
-                  </div>
-                  <button className="delete-row" onClick={() => deleteRow(row.id)} aria-label={`Delete row ${index + 1}`} title="Delete row"><Trash2 size={16} /></button>
+            <div className="notebook-paper">
+              <div className="notebook-header">
+                <div>
+                  <div className="notebook-title">Apartment calculations <Pencil size={18} /></div>
+                  <div className="notebook-subtitle">{rows.filter(row => row.expression.trim()).length} calculations <span>·</span> Results update as you type</div>
                 </div>
-              );
-            })}
-          </div>
+                <span className="saved-note"><Check size={15} /> Saved</span>
+              </div>
 
-          <button className="add-row" onClick={addRow}><span className="add-icon"><Plus size={16} /></span> Add a calculation <span className="add-shortcut">↵</span></button>
+              <div className="rows">
+                {rows.map((row, index) => {
+                  const result = calculate(row.expression);
+                  return (
+                    <div className="calc-row" key={row.id}>
+                      <div className="row-index">{index + 1}</div>
+                      <div className="expression-cell">
+                        <input
+                          aria-label={'Expression ' + (index + 1)}
+                          value={row.expression}
+                          onChange={event => updateRow(row.id, { expression: event.target.value })}
+                          placeholder="Write a calculation with notes..."
+                          spellCheck={false}
+                        />
+                        {result.error && !result.incomplete && <span className="error-hint">{result.error}</span>}
+                        {result.incomplete && result.error && <span className="error-hint muted-error">{result.error}</span>}
+                      </div>
+                      <div className="unit-cell">
+                        <input
+                          aria-label={'Unit ' + (index + 1)}
+                          value={row.unit}
+                          onChange={event => updateRow(row.id, { unit: event.target.value })}
+                          placeholder="unit"
+                        />
+                      </div>
+                      <div className={'result-cell ' + (result.error ? 'invalid' : '')}>
+                        {result.value !== null ? formatNumber(result.value) : <span className="result-placeholder">—</span>}
+                      </div>
+                      <button className="delete-row" onClick={() => deleteRow(row.id)} aria-label={'Delete row ' + (index + 1)} title="Delete row"><MoreVertical size={19} /></button>
+                    </div>
+                  );
+                })}
+              </div>
 
-          <div className="sheet-footer">
-            <span><Sparkles size={14} /> Numbers are extracted automatically. Notes stay yours.</span>
-            <span className="keyboard-hint"><Command size={12} /> Local first</span>
-          </div>
-        </section>
+              <button className="add-row" onClick={addRow}>
+                <span className="add-icon"><Plus size={19} /></span>
+                <span>Add another calculation…</span>
+              </button>
 
-        <section className="totals-section">
-          <div className="totals-heading">
-            <div>
-              <div className="eyebrow"><span className="eyebrow-line" /> THE BIG PICTURE</div>
-              <h2>All together.</h2>
+              <NotebookDoodles />
+              <div className="notebook-bottom-note">A little context. A few numbers. Everything adds up.</div>
             </div>
-            <span className="totals-count">{totals.length} {totals.length === 1 ? 'unit' : 'units'}</span>
-          </div>
-          {totals.length > 0 ? (
-            <div className="totals-grid">
-              {totals.map(total => (
-                <div className="total-card" key={total.unit.toLocaleLowerCase()}>
-                  <span className="total-unit">{total.unit}</span>
-                  <strong>{formatNumber(total.value)}</strong>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="empty-total">Add an expression and a unit to see your totals here.</div>
-          )}
-        </section>
+          </section>
+
+          <aside className="totals-note" aria-label="Calculation totals">
+            <div className="pin" aria-hidden="true" />
+            <div className="totals-note-title"><Sigma size={31} /> <span>All together</span></div>
+            <div className="totals-note-subtitle">Your totals by unit</div>
+            {totals.length > 0 ? (
+              <div className="totals-list">
+                {totals.map((total, index) => (
+                  <div className="total-card" key={total.unit.toLocaleLowerCase()}>
+                    <div className="total-symbol">{index === 0 ? <Plug size={26} /> : index === 1 ? <Home size={26} /> : <Lightbulb size={26} />}</div>
+                    <div className="total-info">
+                      <span className="total-unit">{total.unit}</span>
+                      <span className="total-breakdown">From {rows.filter(row => row.unit.trim().toLocaleLowerCase() === total.unit.toLocaleLowerCase() && calculate(row.expression).value !== null).length} entries</span>
+                    </div>
+                    <strong>{formatNumber(total.value)}</strong>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="empty-total">Add an expression and a unit to see your totals here.</div>
+            )}
+            <div className="coffee-area"><CoffeeDoodle /><span>Take a little break.</span></div>
+          </aside>
+        </div>
 
         <footer className="page-footer">
-          <span>CALCULUS <span className="brand-period">·</span> A CLEARER WAY TO COUNT</span>
+          <span><span className="footer-brand">CALCULUS</span> <span className="brand-period">·</span> A CLEARER WAY TO COUNT</span>
           <span>Everything stays on this device.</span>
         </footer>
       </section>
