@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 80 60" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="steel">
+      <stop stop-color="#29231d"/><stop offset=".18" stop-color="#514b41"/>
+      <stop offset=".42" stop-color="#89877f"/><stop offset=".56" stop-color="#eae9df"/>
+      <stop offset=".69" stop-color="#aaa89d"/><stop offset=".91" stop-color="#55534e"/>
+      <stop offset="1" stop-color="#282722"/>
+    </linearGradient>
+    <linearGradient id="glint">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".52" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="depth" x2="0" y2="1">
+      <stop stop-color="#966e4c"/><stop offset=".38" stop-color="#514032"/>
+      <stop offset="1" stop-color="#181613"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="2.3"/>
+    </filter>
+    <path id="arc" d="M7 29 C4 7 55 5 69 20 Q72 23 71 26"/>
+    <g id="wire" fill="none" stroke-linecap="round">
+      <use xlink:href="#arc" stroke="#211f1b" stroke-width="7"/>
+      <use xlink:href="#arc" stroke="url(#steel)" stroke-width="5.6" transform="translate(0 -1)"/>
+      <use xlink:href="#arc" stroke="url(#glint)" stroke-width="1.7" transform="translate(0 -2.6)"/>
+    </g>
+  </defs>
+  <rect x="57" y="10" width="21" height="31" rx="4" fill="#fffdf3"/>
+  <rect x="57" y="8" width="21" height="31" rx="4" fill="url(#depth)"/>
+  <path d="M59 33V14Q59 10 64 10H73" fill="none" stroke="#cca581" stroke-width="2"/>
+  <g fill="none" stroke="#341c09" stroke-width="8" opacity=".3" filter="url(#blur)">
+    <path d="M30 54Q-12 40 30 33T71 30 M30 39Q-8 26 33 23T70 24"/>
+  </g>
+  <!-- The sheet edge is at x=30. Only the front arcs pass over it. -->
+  <path d="M7 28Q8 37 30 42 M6 40Q9 48 30 52" stroke="#211c17" stroke-width="7" fill="none"/>
+  <path d="M7 28Q8 35 30 40 M6 40Q9 46 30 50" stroke="#524638" stroke-width="2" fill="none"/>
+  <use xlink:href="#wire"/>
+  <use xlink:href="#wire" transform="translate(-1 13) scale(1 .9)"/>
+</svg>

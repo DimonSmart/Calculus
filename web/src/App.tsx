@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Plus, Calculator, ArrowDownToLine, RotateCcw, MoreVertical,
-  Check, Cloud, Sun, Sigma, Plug, Lightbulb, Home, Pencil,
+  Plus, ArrowDownToLine, RotateCcw, X, Moon, Sun, Pencil, ChevronLeft, ChevronRight,
 } from 'lucide-react';
 import { aggregate, calculate, formatNumber, type SheetRow } from './calculator';
 
@@ -35,49 +34,67 @@ function loadRows(): SheetRow[] {
   return starterRows;
 }
 
-function NotebookDoodles() {
-  return (
-    <div className="notebook-doodles" aria-hidden="true">
-      <svg className="doodle-house" viewBox="0 0 310 120" fill="none">
-        <path d="M22 78 100 15l78 63M47 61v49h108V61M83 110V79h34v31M62 75h14v14H62zM135 75h14v14h-14z" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M12 111h190M206 111h28M237 111h42" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M18 106c-7-17 1-30 13-34 2-17 25-19 31-3 15 3 19 24 7 37M188 108c-9-14-2-29 9-33 2-16 22-18 29-3 14 5 15 22 5 36" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
-      </svg>
-      <svg className="doodle-bulb" viewBox="0 0 80 100" fill="none">
-        <path d="M40 9c-17 0-29 13-29 29 0 12 7 19 15 28 3 3 4 7 4 11h20c0-4 1-8 4-11 8-9 15-16 15-28C69 22 57 9 40 9Z" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
-        <path d="M31 78h18M32 86h16M35 93h10M40 0v-5M8 16 1 10M72 16l7-6M5 48h-8M75 48h8" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
-        <path d="m31 38 7 9 11-16-5 25" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    </div>
-  );
+const bookKey = 'calculus.book.v2';
+type Page = { title: string; rows: SheetRow[] };
+type Book = { pages: Page[]; active: number };
+
+function loadBook(): Book {
+  try {
+    const book = JSON.parse(localStorage.getItem(bookKey) || 'null');
+    if (Number.isInteger(book?.active) && Array.isArray(book.pages) && book.pages[book.active]
+      && book.pages.every((page: Page) => typeof page.title === 'string' && Array.isArray(page.rows)
+        && page.rows.every(row => typeof row.id === 'string' && typeof row.expression === 'string' && typeof row.unit === 'string'))) return book;
+  } catch { /* Storage may be disabled. */ }
+  return { active: 0, pages: [
+    { title: 'Apartment', rows: loadRows() },
+    { title: 'Road trip', rows: [
+      { ...createRow(), expression: '185 to the coast + 32 detour + 185 back', unit: 'km' },
+      { ...createRow(), expression: '2 nights * 85 + 24 parking', unit: '€' },
+      { ...createRow(), expression: '48 fuel + 3 coffees * 2', unit: '€' }, createRow()] },
+    { title: 'Scratchpad', rows: [createRow()] },
+  ] };
 }
 
-function CoffeeDoodle() {
-  return (
-    <svg className="coffee-doodle" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-      <path d="M47 44c-9-12 9-15 0-27M72 40c-9-12 9-15 0-27M96 44c-9-12 9-15 0-27" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
-      <path d="M24 55h89l-8 53c-2 10-10 15-21 15H55c-11 0-19-5-21-15l-10-53Z" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/>
-      <path d="M113 67h12c13 0 16 23 3 31l-17 8" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
-      <path d="M54 82c7-8 15-8 22 0 7-8 15-8 22 0M59 91h34" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
-      <path d="M10 118h127" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    </svg>
-  );
+function Sketch({ coffee = false }) {
+  return <svg aria-hidden="true" className={coffee ? 'cup' : 'house'} viewBox="0 0 300 130" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    {coffee ? <g transform="translate(14 0) rotate(-5 140 70)">
+      <path d="M56 96C5 114 137 129 196 111S201 90 177 89M38 104Q88 132 208 109M64 46Q71 112 115 106Q167 111 173 43C180 21 55 27 64 46Q93 67 172 44M171 51C222 26 202 84 158 85M173 56Q214 39 161 81"/>
+      <path fill="#a4663b" fillOpacity=".22" d="M70 48Q94 29 167 47Q116 64 70 48"/>
+      <path d="M107 30C80 23 125 13 102 3M132 28Q119 23 139 12M69 56l10 23-5-21 12 31-6-27 13 33-5-20 11 22M76 111l-17 1 43 4-23 1 56 2M178 93q57 5 7 11"/>
+    </g> : <g>
+      <path fill="#c87c54" fillOpacity=".12" stroke="none" d="M50 73L109 20 191 33 230 75 153 65 108 28Z"/>
+      <path d="M9 112Q68 105 145 111T283 109M38 114l107-6M48 75L109 22 161 72M54 71L108 18Q138 23 196 29L233 74 154 67M65 61l-2 48 88 3 68-7-2-31M148 60l3 55M84 110l2-30 20-2-1 35M101 95h1M116 75l20-1-1 18-19 1 1-20M126 74v19M114 84l23-2M101 52q9-14 16 0-5 12-16 0M174 81l25-1-1 12-24 2 1-15M186 79l1 14M168 24l-1-13 12 2 1 14"/>
+      <path opacity=".6" d="M112 25l44 46 72 4M116 30l78 5-72-1 76 6-65-1 66 6-64-2 76 10-69-5 73 11-68-5 74 11-68-6 69 11M69 66l-1 41 5-45-1 32 6-36M84 83l19-4-18 10 17-6-16 12 16-7-17 13 16-7-14 12M46 118l82-4-43 7 113-7-46 6 76-10"/>
+      <path d="M28 105q-18-9-5-19-2-13 9-11 0-17 10-12 8-6 9 15 13 12-2 19M39 110l1-29m-8 9 7 9 8-13M218 103q-6-10 5-12 0-15 11-7 12-13 15 5 13-1 9 12M235 28q7-5 12 1 3-7 11-6M254 42q6-5 9 0l6-5"/>
+    </g>}
+  </svg>;
 }
 
 export default function App() {
-  const [rows, setRows] = useState<SheetRow[]>(loadRows);
+  const [{ pages, active }, setBook] = useState(loadBook);
+  const { rows, title } = pages[active];
   const [saved, setSaved] = useState(true);
+  const edit = (change: (page: Page) => Page) => setBook(book => ({
+    ...book, pages: book.pages.map((page, i) => i === active ? change(page) : page)
+  }));
+  const setRows = (change: SheetRow[] | ((rows: SheetRow[]) => SheetRow[])) =>
+    edit(page => ({ ...page, rows: typeof change === 'function' ? change(page.rows) : change }));
+  const turn = (index: number) => setBook(book => ({ ...book, active: index }));
+  const addPage = () => setBook({ active: pages.length, pages: [...pages,
+    { title: 'Page ' + (pages.length + 1), rows: [createRow()] }] });
   const [darkPaper, setDarkPaper] = useState(false);
   const totals = useMemo(() => aggregate(rows), [rows]);
 
   useEffect(() => {
-    setSaved(false);
-    const handle = window.setTimeout(() => {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+    try {
+      localStorage.setItem(bookKey, JSON.stringify({ pages, active }));
       setSaved(true);
-    }, 180);
-    return () => window.clearTimeout(handle);
-  }, [rows]);
+    } catch { setSaved(false); }
+  }, [pages, active]);
+
+  useEffect(() => {
+    document.querySelector('.tabs [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [active]);
 
   const updateRow = (id: string, patch: Partial<SheetRow>) => {
     setRows(current => {
@@ -110,68 +127,39 @@ export default function App() {
     <main className={darkPaper ? 'app-shell evening' : 'app-shell'}>
       <header className="topbar">
         <a className="brand" href="#" aria-label="Calculus home">
-          <span className="brand-mark"><Calculator size={27} strokeWidth={2} /></span>
-          <span className="brand-name">Calculus</span>
+          <span>Calculus</span>
         </a>
         <div className="topbar-right">
-          <span className="save-state">
-            {saved ? <Cloud size={18} /> : <span className="save-dot pending" />}
-            {saved ? 'Saved automatically' : 'Saving…'}
-          </span>
-          <button className="icon-button" onClick={() => setDarkPaper(value => !value)} title="Change paper tone" aria-label="Change paper tone"><Sun size={20} /></button>
+          <span role="status">{saved ? 'Saved locally' : 'Not saved'}</span>
+          <button className="icon-button" onClick={() => setDarkPaper(value => !value)} title={darkPaper ? "Switch to light theme" : "Switch to dark theme"} aria-label="Dark theme" aria-pressed={darkPaper}>
+            {darkPaper ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
           <button className="icon-button" onClick={exportSheet} title="Export sheet" aria-label="Export sheet"><ArrowDownToLine size={19} /></button>
           <button className="icon-button" onClick={resetSheet} title="Clear sheet" aria-label="Clear sheet"><RotateCcw size={18} /></button>
         </div>
       </header>
 
       <section className="workspace">
-        <div className="paper-title-tab">
-          <span className="tab-icon"><Calculator size={31} /></span>
-          <span className="tab-name">Calculus</span>
-          <span className="tab-underline" />
-        </div>
-
         <div className="desk-layout">
           <section className="notebook" aria-label="Calculation notebook">
-            <div className="spiral" aria-hidden="true">
-              {Array.from({ length: 28 }, (_, index) => (
-                <span key={index}>
-                  <svg viewBox="0 0 60 34" aria-hidden="true">
-                    <defs>
-                      <linearGradient id={`wire-metal-${index}`} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stopColor="#292923" />
-                        <stop offset="0.2" stopColor="#c8c5bb" />
-                        <stop offset="0.42" stopColor="#55554f" />
-                        <stop offset="0.58" stopColor="#eeeae0" />
-                        <stop offset="0.82" stopColor="#77766e" />
-                        <stop offset="1" stopColor="#252520" />
-                      </linearGradient>
-                      <linearGradient id={`paper-hole-${index}`} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stopColor="#b6a78e" />
-                        <stop offset="0.18" stopColor="#342d23" />
-                        <stop offset="0.82" stopColor="#211d17" />
-                        <stop offset="1" stopColor="#d2c4a9" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M49 8 L42 8 C32 7 12 3 7 10 C3 16 11 20 20 21 L47 25" fill="none" stroke="#292821" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M49 8 L42 8 C32 7 12 3 7 10 C3 16 11 20 20 21 L47 25" fill="none" stroke={`url(#wire-metal-${index})`} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M48 9 L42 9 C30 8 13 5 9 11 C6 15 13 18 21 19" fill="none" stroke="#fff" strokeOpacity=".48" strokeWidth=".8" />
-                    <path d="M49 26 L42 26 C31 27 14 31 8 24 C4 19 12 15 21 14 L47 10" fill="none" stroke="#292821" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M49 26 L42 26 C31 27 14 31 8 24 C4 19 12 15 21 14 L47 10" fill="none" stroke={`url(#wire-metal-${index})`} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M48 25 L42 25 C31 26 15 29 10 24 C7 20 14 17 22 15" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth=".8" />
-                    <rect x="44" y="5" width="10" height="24" rx="1.5" fill={`url(#paper-hole-${index})`} />
-                    <rect x="46" y="7" width="6" height="20" rx=".7" fill="#211d17" opacity=".8" />
-                  </svg>
-                </span>
-              ))}
-            </div>
-            <div className="notebook-paper">
+            <nav aria-label="Pages">
+              <div className="tabs">
+                {pages.map((page, i) => <button key={i} aria-current={active === i ? 'page' : undefined}
+                  onClick={() => turn(i)}>{page.title.trim() || 'Page ' + (i + 1)}</button>)}
+              </div>
+              <button onClick={addPage} aria-label="Add page"><Plus /></button>
+            </nav>
+            <div className="spiral" aria-hidden="true" />
+            <div className="notebook-paper" key={active}>
               <div className="notebook-header">
-                <div>
-                  <div className="notebook-title">Apartment calculations <Pencil size={18} /></div>
-                  <div className="notebook-subtitle">{rows.filter(row => row.expression.trim()).length} calculations <span>·</span> Results update as you type</div>
-                </div>
-                <span className="saved-note"><Check size={15} /> Saved</span>
+                <label><Pencil size={18}/><input aria-label="Page title" value={title} placeholder="Untitled"
+                  maxLength={45} onChange={event => {
+                    const value = event.target.value;
+                    edit(page => ({ ...page, title: value }));
+                  }} /></label>
+                <button disabled={!active} onClick={() => turn(active - 1)} aria-label="Previous page"><ChevronLeft /></button>
+                <span>{active + 1} / {pages.length}</span>
+                <button disabled={active === pages.length - 1} onClick={() => turn(active + 1)} aria-label="Next page"><ChevronRight /></button>
               </div>
 
               <div className="rows">
@@ -181,7 +169,7 @@ export default function App() {
                     <div className="calc-row" key={row.id}>
                       <div className="row-index">{index + 1}</div>
                       <div className="expression-cell">
-                        <input
+                        <textarea rows={1} onKeyDown={event => { if (event.key === 'Enter') event.preventDefault(); }}
                           aria-label={'Expression ' + (index + 1)}
                           value={row.expression}
                           onChange={event => updateRow(row.id, { expression: event.target.value })}
@@ -191,6 +179,9 @@ export default function App() {
                         {result.error && !result.incomplete && <span className="error-hint">{result.error}</span>}
                         {result.incomplete && result.error && <span className="error-hint muted-error">{result.error}</span>}
                       </div>
+                      <div className={'result-cell ' + (result.error ? 'invalid' : '')}>
+                        {result.value !== null ? formatNumber(result.value) : <span className="result-placeholder">—</span>}
+                      </div>
                       <div className="unit-cell">
                         <input
                           aria-label={'Unit ' + (index + 1)}
@@ -199,10 +190,7 @@ export default function App() {
                           placeholder="unit"
                         />
                       </div>
-                      <div className={'result-cell ' + (result.error ? 'invalid' : '')}>
-                        {result.value !== null ? formatNumber(result.value) : <span className="result-placeholder">—</span>}
-                      </div>
-                      <button className="delete-row" onClick={() => deleteRow(row.id)} aria-label={'Delete row ' + (index + 1)} title="Delete row"><MoreVertical size={19} /></button>
+                      <button className="delete-row" onClick={() => deleteRow(row.id)} aria-label={'Delete row ' + (index + 1)} title="Delete row"><X size={19} /></button>
                     </div>
                   );
                 })}
@@ -210,42 +198,29 @@ export default function App() {
 
               <button className="add-row" onClick={addRow}>
                 <span className="add-icon"><Plus size={19} /></span>
-                <span>Add another calculation…</span>
+                <span>Add a line</span>
               </button>
-
-              <NotebookDoodles />
-              <div className="notebook-bottom-note">A little context. A few numbers. Everything adds up.</div>
+              <Sketch />
             </div>
           </section>
 
           <aside className="totals-note" aria-label="Calculation totals">
-            <div className="pin" aria-hidden="true" />
-            <div className="totals-note-title"><Sigma size={31} /> <span>All together</span></div>
-            <div className="totals-note-subtitle">Your totals by unit</div>
+            <div className="totals-note-title">All together</div>
             {totals.length > 0 ? (
               <div className="totals-list">
-                {totals.map((total, index) => (
+                {totals.map(total => (
                   <div className="total-card" key={total.unit.toLocaleLowerCase()}>
-                    <div className="total-symbol">{index === 0 ? <Plug size={26} /> : index === 1 ? <Home size={26} /> : <Lightbulb size={26} />}</div>
-                    <div className="total-info">
-                      <span className="total-unit">{total.unit}</span>
-                      <span className="total-breakdown">From {rows.filter(row => row.unit.trim().toLocaleLowerCase() === total.unit.toLocaleLowerCase() && calculate(row.expression).value !== null).length} entries</span>
-                    </div>
                     <strong>{formatNumber(total.value)}</strong>
+                    <span>{total.unit}</span>
                   </div>
                 ))}
               </div>
             ) : (
               <div className="empty-total">Add an expression and a unit to see your totals here.</div>
             )}
-            <div className="coffee-area"><CoffeeDoodle /><span>Take a little break.</span></div>
+            <Sketch coffee />
           </aside>
         </div>
-
-        <footer className="page-footer">
-          <span><span className="footer-brand">CALCULUS</span> <span className="brand-period">·</span> A CLEARER WAY TO COUNT</span>
-          <span>Everything stays on this device.</span>
-        </footer>
       </section>
     </main>
   );
