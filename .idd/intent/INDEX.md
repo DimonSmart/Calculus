@@ -29,4 +29,4 @@ opened.
 | Document | Role | Area | Notes |
 | --- | --- | --- | --- |
 | IDD-0001 | spec | Calculator | Expression entry, live calculation, unit totals, and local persistence |
-| IDD-0002 | adr | Cross-platform architecture | Flutter and Dart targets: web, macOS, Android |
+| IDD-0002 | adr | Cross-platform architecture | Independent React web app and Flutter Android/iOS mobile app; shared static assets only |
