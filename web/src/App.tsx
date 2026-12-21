@@ -134,7 +134,7 @@ export default function App() {
         <div className="desk-layout">
           <section className="notebook" aria-label="Calculation notebook">
             <div className="spiral" aria-hidden="true">
-              {Array.from({ length: 22 }, (_, index) => <span key={index} />)}
+              {Array.from({ length: 28 }, (_, index) => <span key={index} />)}
             </div>
             <div className="notebook-paper">
               <div className="notebook-header">
