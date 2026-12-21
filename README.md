@@ -1,6 +1,6 @@
 # Calculus
 
-Calculus is a lightweight Flutter calculator for expressions that mix arithmetic with natural-language notes.
+Calculus is a lightweight calculator for expressions that mix arithmetic with natural-language notes. It is delivered as two independent applications: a Flutter mobile app for Android and iOS, and a standalone React web app published through GitHub Pages. Both implement the same calculator behavior, but do not share application code.
 
 Instead of entering only a formula, users can write calculations the way they would on paper:
 
@@ -120,13 +120,29 @@ Changes to either field update the result and totals immediately.
 
 Save the current calculation sheet locally and restore it when the application is reopened. The first version does not require accounts, a backend, cloud synchronization, or network access.
 
-## Technology and architecture
+## Applications and architecture
 
-- **UI:** Flutter
+### Mobile app
+
+- **Framework:** Flutter
 - **Language:** Dart
+- **Targets:** Android and iOS
 - Keep expression parsing and evaluation independent from Flutter widgets.
-- Cover parsing, evaluation, quoted comments, error handling, and aggregation with automated unit tests.
-- Use a responsive layout suitable for phones and desktop screens.
+
+### Web app
+
+- **Framework:** React
+- Use web-native technologies and polished, responsive web controls. Do not use Flutter for the web app.
+- Build and deploy independently as a static site through GitHub Pages.
+
+### Separation and shared assets
+
+- The mobile and web apps are separate implementations with independent source code, dependencies, UI components, models, and business-logic code.
+- Do not create shared code packages or reuse executable code between the applications.
+- Both apps must independently implement the same calculator behavior described in this document.
+- Static images and icons may be shared; this is the only permitted shared project content between the implementations.
+- Keep equivalent automated tests for parsing, evaluation, quoted comments, error handling, and aggregation in each implementation.
+- Use responsive layouts appropriate to each platform.
 
 ## Out of scope for the first version
 
@@ -139,3 +155,28 @@ Save the current calculation sheet locally and restore it when the application i
 ## Core product principle
 
 **Write calculations the way a person naturally writes them down; Calculus extracts the arithmetic, calculates the result, and keeps the explanation readable.**
+
+## Web application
+
+The standalone React implementation lives in `web/`. It uses React, TypeScript, Vite, and web-native controls. It has its own parser, calculation logic, tests, and local persistence; it does not import or share executable code with the Flutter mobile application.
+
+### Run locally
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+### Verify and build
+
+```bash
+cd web
+npm test
+npm run build
+npm run preview
+```
+
+The Vite build uses `/Calculus/` as its base path in GitHub Actions, matching the repository's GitHub Pages project-site URL. The workflow in `.github/workflows/deploy-web.yml` runs tests, builds the static site, and deploys it to GitHub Pages when files under `web/` change or when manually triggered.
+
+Before the first deployment, enable **Settings → Pages → Build and deployment → GitHub Actions** in the repository.
