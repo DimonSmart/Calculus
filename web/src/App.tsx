@@ -146,17 +146,21 @@ export default function App() {
                         <stop offset="0.82" stopColor="#77766e" />
                         <stop offset="1" stopColor="#252520" />
                       </linearGradient>
-                      <radialGradient id={`paper-hole-${index}`}>
-                        <stop offset="0.55" stopColor="#28231c" />
-                        <stop offset="0.78" stopColor="#625746" />
-                        <stop offset="1" stopColor="#c5b69d" />
-                      </radialGradient>
+                      <linearGradient id={`paper-hole-${index}`} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stopColor="#b6a78e" />
+                        <stop offset="0.18" stopColor="#342d23" />
+                        <stop offset="0.82" stopColor="#211d17" />
+                        <stop offset="1" stopColor="#d2c4a9" />
+                      </linearGradient>
                     </defs>
-                    <path d="M47 8 C34 8 7 5 7 17 C7 29 34 26 47 26" fill="none" stroke="#292821" strokeWidth="5" strokeLinecap="round" />
-                    <path d="M47 8 C34 8 7 5 7 17 C7 29 34 26 47 26" fill="none" stroke={`url(#wire-metal-${index})`} strokeWidth="3" strokeLinecap="round" />
-                    <path d="M46 8 C34 8 10 6 10 17 C10 27 34 26 46 26" fill="none" stroke="#fff" strokeOpacity=".42" strokeWidth=".7" />
-                    <circle cx="48" cy="8" r="4.2" fill={`url(#paper-hole-${index})`} />
-                    <circle cx="48" cy="26" r="4.2" fill={`url(#paper-hole-${index})`} />
+                    <path d="M49 8 L42 8 C32 7 12 3 7 10 C3 16 11 20 20 21 L47 25" fill="none" stroke="#292821" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M49 8 L42 8 C32 7 12 3 7 10 C3 16 11 20 20 21 L47 25" fill="none" stroke={`url(#wire-metal-${index})`} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M48 9 L42 9 C30 8 13 5 9 11 C6 15 13 18 21 19" fill="none" stroke="#fff" strokeOpacity=".48" strokeWidth=".8" />
+                    <path d="M49 26 L42 26 C31 27 14 31 8 24 C4 19 12 15 21 14 L47 10" fill="none" stroke="#292821" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M49 26 L42 26 C31 27 14 31 8 24 C4 19 12 15 21 14 L47 10" fill="none" stroke={`url(#wire-metal-${index})`} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M48 25 L42 25 C31 26 15 29 10 24 C7 20 14 17 22 15" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth=".8" />
+                    <rect x="44" y="5" width="10" height="24" rx="1.5" fill={`url(#paper-hole-${index})`} />
+                    <rect x="46" y="7" width="6" height="20" rx=".7" fill="#211d17" opacity=".8" />
                   </svg>
                 </span>
               ))}
