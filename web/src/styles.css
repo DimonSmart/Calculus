@@ -81,24 +81,12 @@ button { cursor: pointer; }
   display: flex; flex-direction: column; justify-content: space-around; z-index: 2;
   pointer-events: none;
 }
-/* Wire-O binding: one horizontal twin-wire loop per pitch, entering punched holes at the paper edge. */
+/* One hand-drawn SVG wire loop with its two punched holes, repeated as a physical binding strip. */
 .spiral span {
-  position: relative; display: block; flex: 0 0 23px; width: 59px; margin-left: -13px;
-  border-radius: 50%; transform: rotate(-2deg);
-  background: linear-gradient(180deg, #45443f 0%, #d9d4c9 13%, #77746d 27%, #f0ece3 43%, #77736a 58%, #d0cabe 76%, #494740 100%);
-  -webkit-mask: radial-gradient(ellipse 43% 34% at 50% 50%, transparent 88%, #000 96%);
-  mask: radial-gradient(ellipse 43% 34% at 50% 50%, transparent 88%, #000 96%);
-  filter: drop-shadow(1px 2px 1px rgba(39,28,18,.42));
+  display: block; flex: 0 0 34px; width: 60px; margin-left: -13px;
+  overflow: visible; filter: drop-shadow(1px 2px 1px rgba(39,28,18,.38));
 }
-.spiral span::before,
-.spiral span::after {
-  content: ''; position: absolute; top: 8px; width: 7px; height: 7px;
-  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8e806b 0 10%, #332c23 55%, #171511 100%);
-  box-shadow: inset 1px 1px 2px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.58), 0 1px 2px rgba(68,48,29,.35);
-}
-/* Two small dark punches sit just inside the sheet, where the wire enters. */
-.spiral span::before { left: 43px; }
-.spiral span::after { display: none; }
+.spiral span svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .notebook-header { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: start; padding: 1px 7px 25px 2px; border-bottom: 1px solid rgba(166,129,91,.25); }
 .notebook-title { display: flex; align-items: center; gap: 12px; color: #4c392a; font: 400 clamp(24px, 2.4vw, 34px) 'Patrick Hand', cursive; }
 .notebook-title svg { color: #9a8064; flex: none; }
@@ -208,8 +196,7 @@ button { cursor: pointer; }
   .notebook { padding: 12px 5px 12px 25px; }
   .notebook-paper { min-height: 670px; padding: 23px 15px 150px 24px; border-radius: 9px 18px 17px 12px; }
   .spiral { left: -1px; top: 30px; bottom: 30px; width: 31px; }
-  .spiral span { flex-basis: 19px; width: 43px; margin-left: -10px; }
-  .spiral span::before { top: 6px; left: 32px; width: 6px; height: 6px; }
+  .spiral span { flex-basis: 28px; width: 46px; margin-left: -10px; }
   .notebook-header { padding-bottom: 18px; }
   .notebook-title { font-size: 25px; gap: 6px; }
   .notebook-title svg { width: 15px; }

@@ -134,7 +134,32 @@ export default function App() {
         <div className="desk-layout">
           <section className="notebook" aria-label="Calculation notebook">
             <div className="spiral" aria-hidden="true">
-              {Array.from({ length: 28 }, (_, index) => <span key={index} />)}
+              {Array.from({ length: 28 }, (_, index) => (
+                <span key={index}>
+                  <svg viewBox="0 0 60 34" aria-hidden="true">
+                    <defs>
+                      <linearGradient id={`wire-metal-${index}`} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stopColor="#292923" />
+                        <stop offset="0.2" stopColor="#c8c5bb" />
+                        <stop offset="0.42" stopColor="#55554f" />
+                        <stop offset="0.58" stopColor="#eeeae0" />
+                        <stop offset="0.82" stopColor="#77766e" />
+                        <stop offset="1" stopColor="#252520" />
+                      </linearGradient>
+                      <radialGradient id={`paper-hole-${index}`}>
+                        <stop offset="0.55" stopColor="#28231c" />
+                        <stop offset="0.78" stopColor="#625746" />
+                        <stop offset="1" stopColor="#c5b69d" />
+                      </radialGradient>
+                    </defs>
+                    <path d="M47 8 C34 8 7 5 7 17 C7 29 34 26 47 26" fill="none" stroke="#292821" strokeWidth="5" strokeLinecap="round" />
+                    <path d="M47 8 C34 8 7 5 7 17 C7 29 34 26 47 26" fill="none" stroke={`url(#wire-metal-${index})`} strokeWidth="3" strokeLinecap="round" />
+                    <path d="M46 8 C34 8 10 6 10 17 C10 27 34 26 46 26" fill="none" stroke="#fff" strokeOpacity=".42" strokeWidth=".7" />
+                    <circle cx="48" cy="8" r="4.2" fill={`url(#paper-hole-${index})`} />
+                    <circle cx="48" cy="26" r="4.2" fill={`url(#paper-hole-${index})`} />
+                  </svg>
+                </span>
+              ))}
             </div>
             <div className="notebook-paper">
               <div className="notebook-header">
