@@ -1,6 +1,13 @@
 # Calculus
 
-Calculus is a lightweight calculator for expressions that mix arithmetic with natural-language notes. It is delivered as two independent applications: a Flutter mobile app for Android and iOS, and a standalone React web app published through GitHub Pages. Both implement the same calculator behavior, but do not share application code.
+Calculus is a lightweight calculator for expressions that mix arithmetic with natural-language notes. The product is intended to be delivered as two independent applications: a Flutter mobile app for Android and iOS, and a standalone React web app published through GitHub Pages. Both implement the same calculator behavior, but do not share application code.
+
+## Implementation status
+
+- **Web:** Implemented as a standalone React application in `web/`.
+- **Mobile:** Planned as an independent Flutter application for Android and iOS; implementation has not started yet.
+
+This status describes the current state of the repository. The product requirements and cross-platform architecture below describe the intended product, including both applications.
 
 Instead of entering only a formula, users can write calculations the way they would on paper:
 
@@ -124,12 +131,16 @@ Save the current calculation sheet locally and restore it when the application i
 
 ### Mobile app
 
+Planned; not implemented yet.
+
 - **Framework:** Flutter
 - **Language:** Dart
 - **Targets:** Android and iOS
 - Keep expression parsing and evaluation independent from Flutter widgets.
 
 ### Web app
+
+Implemented in `web/`.
 
 - **Framework:** React
 - Use web-native technologies and polished, responsive web controls. Do not use Flutter for the web app.
