@@ -2,6 +2,12 @@
 
 Calculus is a lightweight calculator for expressions that mix arithmetic with natural-language notes. The product is intended to be delivered as two independent applications: a Flutter mobile app for Android and iOS, and a standalone React web app published through GitHub Pages. Both implement the same calculator behavior, but do not share application code.
 
+## Live web app
+
+**[Open Calculus](https://dimonsmart.github.io/Calculus/)**
+
+![Calculus web app screenshot](docs/screenshots/calculus-web.jpg)
+
 ## Implementation status
 
 - **Web:** Implemented as a standalone React application in `web/`.
